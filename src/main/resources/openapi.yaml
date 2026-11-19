@@ -10,6 +10,9 @@ info:
 
     **Reading** is open to everyone. **Writing** (POST, PUT, DELETE) requires authentication.
 
+    **Browsers** may read from web pages on any site (CORS), see the `ETag` header and send
+    `If-None-Match`. Writes from web pages on other sites are refused.
+
     **Errors** are returned as Problem Details (RFC 9457) with the media type
     `application/problem+json`.
 

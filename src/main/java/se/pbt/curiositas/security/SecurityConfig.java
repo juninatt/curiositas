@@ -5,7 +5,9 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplicat
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -16,11 +18,18 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.web.servlet.HandlerExceptionResolver;
 
+import java.time.Duration;
+import java.util.List;
+
 /**
- * Keeps the database open for reading and closed for writing. Anyone may read; creating,
- * replacing and deleting require the admin account through HTTP Basic authentication.
+ * Keeps the database open for reading and closed for writing. Anyone may read, also from web
+ * pages on other sites; creating, replacing and deleting require the admin account through HTTP
+ * Basic authentication.
  *
  * <p>Only active when the application serves HTTP. Data commands run without a web server, so
  * they need no admin password.
@@ -53,11 +62,36 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/**").permitAll()
                         .requestMatchers(HttpMethod.HEAD, "/**").permitAll()
                         .anyRequest().authenticated())
+                .cors(Customizer.withDefaults())
                 .httpBasic(basic -> basic.authenticationEntryPoint(problemDetails))
                 .exceptionHandling(exceptions -> exceptions.authenticationEntryPoint(problemDetails))
                 .sessionManagement(sessions -> sessions.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .csrf(AbstractHttpConfigurer::disable)
                 .build();
+    }
+
+    /**
+     * Lets web pages on any site read the API from the browser, so browser clients such as
+     * Conspectus can be served from their own address. The data is open to everyone anyway.
+     *
+     * <p>Browsers may only read: writes from another site are refused, since they would have to
+     * carry the admin's password in a page anyone can open. The {@code ETag} header is made
+     * readable, and {@code If-None-Match} may be sent, so browser clients can ask for 304 Not
+     * Modified like any other client.
+     *
+     * @return the rules for requests from other sites
+     */
+    @Bean
+    CorsConfigurationSource corsConfigurationSource() {
+        CorsConfiguration reading = new CorsConfiguration();
+        reading.setAllowedOrigins(List.of(CorsConfiguration.ALL));
+        reading.setAllowedMethods(List.of(HttpMethod.GET.name(), HttpMethod.HEAD.name()));
+        reading.setAllowedHeaders(List.of(HttpHeaders.ACCEPT, HttpHeaders.IF_NONE_MATCH));
+        reading.setExposedHeaders(List.of(HttpHeaders.ETAG));
+        reading.setMaxAge(Duration.ofHours(1));
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/api/**", reading);
+        return source;
     }
 
     /**

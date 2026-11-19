@@ -106,6 +106,10 @@ curl -u admin:choose-a-password -X POST http://localhost:8080/api/v1/persons \
 The response adds derived values that are calculated on every request and never stored, such as
 `"display": "1680 ± 5"` for the birth and `"ageAtDeath": {"min": 32, "max": 43}`.
 
+Web pages on any site may read the API from the browser (CORS), see the `ETag` header and send
+`If-None-Match`, so browser clients such as Conspectus can be served from their own address.
+Writes from other sites are refused.
+
 From version 1.0 the API only grows: nothing a client relies on is renamed, removed or given
 another meaning. Clients should ignore fields they do not know, accept new values in enumerations
 such as `gender`, and show display texts such as `"display"` without parsing them.
