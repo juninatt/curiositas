@@ -203,8 +203,8 @@
                         <configuration>
                             <inputSpec>${project.basedir}/src/main/resources/openapi.yaml</inputSpec>
                             <generatorName>spring</generatorName>
-                            <apiPackage>se.pbt.curiositas.api</apiPackage>
-                            <modelPackage>se.pbt.curiositas.api.model</modelPackage>
+                            <apiPackage>se.pbt.historyrefinery.api</apiPackage>
+                            <modelPackage>se.pbt.historyrefinery.api.model</modelPackage>
                             <!-- Keeps API models apart from domain types with the same name, e.g. Person -->
                             <modelNameSuffix>Dto</modelNameSuffix>
                             <generateApiTests>false</generateApiTests>
