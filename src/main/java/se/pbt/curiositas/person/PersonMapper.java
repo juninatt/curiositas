@@ -255,8 +255,13 @@ public final class PersonMapper {
         return new AgeRangeDto(age.min(), age.max());
     }
 
-    /** Adds the English country name to an ISO code, or returns {@code null} if the country is unknown. */
-    private static CountryDto toCountry(String code) {
+    /**
+     * Adds the English country name to an ISO code.
+     *
+     * @param code the ISO 3166-1 alpha-2 code, or {@code null} if the country is unknown
+     * @return the country, or {@code null} if it is unknown
+     */
+    public static CountryDto toCountry(String code) {
         if (code == null) {
             return null;
         }

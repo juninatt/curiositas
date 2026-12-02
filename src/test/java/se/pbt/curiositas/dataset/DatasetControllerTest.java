@@ -16,6 +16,7 @@ import se.pbt.curiositas.security.SecurityConfig;
 import se.pbt.curiositas.web.DatasetETag;
 
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -70,6 +71,39 @@ class DatasetControllerTest {
         assertThat(mvc.get().uri("/api/v1/snapshot").header("If-None-Match", "\"57-0.1.0\""))
                 .as("a tag from another release")
                 .hasStatusOk();
+    }
+
+    /**
+     * Returns the counts with country names and century texts, tagged with the version counted,
+     * and answers 304 when the client already has it.
+     */
+    @Test
+    void returnsStatistics() {
+        given(service.statistics()).willReturn(new DatasetStatistics(57, 3,
+                Map.of(Gender.FEMALE, 2L, Gender.MALE, 1L), Map.of("IT", 2L), 1, Map.of(-1, 3L), 0));
+
+        assertThat(mvc.get().uri("/api/v1/statistics"))
+                .hasStatusOk()
+                .hasHeader("ETag", "\"57-test\"")
+                .bodyJson()
+                .hasPathSatisfying("$.persons", persons -> assertThat(persons).asNumber().isEqualTo(3))
+                .hasPathSatisfying("$.byBirthCountry[0].country.name", name -> assertThat(name).asString()
+                        .isEqualTo("Italy"))
+                .hasPathSatisfying("$.byBirthCentury[0].display", text -> assertThat(text).asString()
+                        .isEqualTo("1st century BC"))
+                .hasPathSatisfying("$.withoutBirthCountry", without -> assertThat(without).asNumber().isEqualTo(1));
+        assertThat(mvc.get().uri("/api/v1/statistics").header("If-None-Match", "\"57-test\""))
+                .hasStatus(HttpStatus.NOT_MODIFIED);
+    }
+
+    /** Writes centuries with the right English ordinal, before and after Christ. */
+    @Test
+    void writesCenturies() {
+        assertThat(List.of(1, 2, 3, 4, 11, 12, 13, 21, 22, 23, -1, -2))
+                .map(DatasetController::centuryText)
+                .containsExactly("1st century", "2nd century", "3rd century", "4th century", "11th century",
+                        "12th century", "13th century", "21st century", "22nd century", "23rd century",
+                        "1st century BC", "2nd century BC");
     }
 
     /** Returns the changes with the version reached and whether more wait; a deletion only names the person. */

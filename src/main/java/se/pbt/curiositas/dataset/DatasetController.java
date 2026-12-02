@@ -4,11 +4,16 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 import se.pbt.curiositas.api.DatasetApi;
+import se.pbt.curiositas.api.model.CenturyCountDto;
 import se.pbt.curiositas.api.model.ChangeDto;
 import se.pbt.curiositas.api.model.ChangeFeedDto;
 import se.pbt.curiositas.api.model.ChangeSourceDto;
 import se.pbt.curiositas.api.model.ChangeTypeDto;
+import se.pbt.curiositas.api.model.CountryCountDto;
 import se.pbt.curiositas.api.model.DatasetSnapshotDto;
+import se.pbt.curiositas.api.model.DatasetStatisticsDto;
+import se.pbt.curiositas.api.model.GenderCountDto;
+import se.pbt.curiositas.api.model.GenderDto;
 import se.pbt.curiositas.api.model.RecordTypeDto;
 import se.pbt.curiositas.person.ChangeType;
 import se.pbt.curiositas.person.PersonMapper;
@@ -75,5 +80,52 @@ public class DatasetController implements DatasetApi {
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(new DatasetSnapshotDto(snapshot.version(),
                         snapshot.persons().stream().map(PersonMapper::toDto).toList()));
+    }
+
+    /**
+     * Returns the counts of the persons in the dataset, tagged with exactly the version counted.
+     * Spring answers 304 when the client already has it.
+     */
+    @Override
+    public ResponseEntity<DatasetStatisticsDto> getStatistics(String ifNoneMatch) {
+        DatasetStatistics statistics = service.statistics();
+        return ResponseEntity.ok()
+                .eTag(datasetETag.of(statistics.version()))
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(new DatasetStatisticsDto(statistics.version(), statistics.persons(),
+                        statistics.byGender().entrySet().stream()
+                                .map(gender -> new GenderCountDto(GenderDto.valueOf(gender.getKey().name()),
+                                        Math.toIntExact(gender.getValue())))
+                                .toList(),
+                        statistics.byBirthCountry().entrySet().stream()
+                                .map(country -> new CountryCountDto(PersonMapper.toCountry(country.getKey()),
+                                        Math.toIntExact(country.getValue())))
+                                .toList(),
+                        Math.toIntExact(statistics.withoutBirthCountry()),
+                        statistics.byBirthCentury().entrySet().stream()
+                                .map(century -> new CenturyCountDto(century.getKey(), centuryText(century.getKey()),
+                                        Math.toIntExact(century.getValue())))
+                                .toList(),
+                        Math.toIntExact(statistics.withoutBirth())));
+    }
+
+    /**
+     * Writes a century as text, such as "18th century" or "1st century BC".
+     *
+     * @param century the century, negative before Christ
+     * @return the text
+     */
+    static String centuryText(int century) {
+        int number = Math.abs(century);
+        String suffix = switch (number % 100) {
+            case 11, 12, 13 -> "th";
+            default -> switch (number % 10) {
+                case 1 -> "st";
+                case 2 -> "nd";
+                case 3 -> "rd";
+                default -> "th";
+            };
+        };
+        return number + suffix + " century" + (century < 0 ? " BC" : "");
     }
 }

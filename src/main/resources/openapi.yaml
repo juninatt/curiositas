@@ -286,6 +286,34 @@ paths:
         '406':
           $ref: '#/components/responses/NotAcceptable'
 
+  /statistics:
+    get:
+      tags: [ Dataset ]
+      operationId: getStatistics
+      summary: Count the persons in the dataset
+      description: |
+        The number of persons in all, by gender, by modern country of birth and by century of
+        birth, at one version of the dataset. Persons without a birth country or a birth are
+        counted apart, so every count adds up to the total. A birth counts in the century of its
+        middle year, so 30 ± 5 counts in the 1st century. Send the ETag of an earlier response in
+        `If-None-Match` to get 304 Not Modified instead, when nothing has changed.
+      parameters:
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: The counts
+          headers:
+            ETag:
+              $ref: '#/components/headers/DatasetETag'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DatasetStatistics'
+        '304':
+          $ref: '#/components/responses/DatasetNotModified'
+        '406':
+          $ref: '#/components/responses/NotAcceptable'
+
   /changes:
     get:
       tags: [ Dataset ]
@@ -639,6 +667,88 @@ components:
           description: Every person, ordered by name
           items:
             $ref: '#/components/schemas/Person'
+
+    DatasetStatistics:
+      type: object
+      description: Counts of the persons in the dataset at one version
+      required: [ version, persons, byGender, byBirthCountry, withoutBirthCountry, byBirthCentury, withoutBirth ]
+      properties:
+        version:
+          type: integer
+          format: int64
+          description: The version of the dataset counted
+          minimum: 0
+          example: 57
+        persons:
+          type: integer
+          format: int32
+          description: The number of persons
+          example: 23
+        byGender:
+          type: array
+          description: The number of persons by gender, most first; genders without persons are left out
+          items:
+            $ref: '#/components/schemas/GenderCount'
+        byBirthCountry:
+          type: array
+          description: The number of persons by modern country of birth, most first
+          items:
+            $ref: '#/components/schemas/CountryCount'
+        withoutBirthCountry:
+          type: integer
+          format: int32
+          description: The number of persons whose birth country is unknown
+        byBirthCentury:
+          type: array
+          description: The number of persons by century of birth, earliest first
+          items:
+            $ref: '#/components/schemas/CenturyCount'
+        withoutBirth:
+          type: integer
+          format: int32
+          description: The number of persons whose birth is unknown
+
+    GenderCount:
+      type: object
+      required: [ gender, count ]
+      properties:
+        gender:
+          $ref: '#/components/schemas/Gender'
+        count:
+          type: integer
+          format: int32
+          minimum: 1
+
+    CountryCount:
+      type: object
+      required: [ country, count ]
+      properties:
+        country:
+          $ref: '#/components/schemas/Country'
+        count:
+          type: integer
+          format: int32
+          minimum: 1
+
+    CenturyCount:
+      type: object
+      required: [ century, display, count ]
+      properties:
+        century:
+          type: integer
+          format: int32
+          description: |
+            The century, positive after Christ and negative before, without a century 0: 1 is
+            the years 1 to 100, and -1 the years 100 BC to 1 BC
+          example: -1
+        display:
+          type: string
+          description: The century as text; meant to be shown, not parsed
+          example: 1st century BC
+        count:
+          type: integer
+          format: int32
+          minimum: 1
 
     ChangeFeed:
       type: object

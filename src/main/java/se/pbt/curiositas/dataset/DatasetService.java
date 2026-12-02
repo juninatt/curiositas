@@ -47,6 +47,20 @@ public class DatasetService {
     }
 
     /**
+     * Counts the persons in the dataset, together with the version counted.
+     *
+     * <p>Read in repeatable read, like the snapshot, so the counts and the version are from the
+     * same moment.
+     *
+     * @return the counts
+     */
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
+    public DatasetStatistics statistics() {
+        long version = history.version();
+        return DatasetStatistics.of(version, persons.listAll());
+    }
+
+    /**
      * Returns the changes made after the given version, in the order they were committed.
      *
      * <p>Read in repeatable read, like the snapshot, so whether more changes are waiting is told
