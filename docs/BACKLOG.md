@@ -56,10 +56,10 @@ steps. Tests are written alongside every step, never afterwards.
 
 ### 5. More for clients
 
-- [ ] CORS for browser clients such as Conspectus
-- [ ] Listing with filters and sorting
-- [ ] One statistics endpoint
-- [ ] Load Mockito as a Java agent in the test build; it currently attaches itself at runtime,
+- [x] CORS for browser clients such as Conspectus
+- [x] Listing with filters and sorting
+- [x] One statistics endpoint
+- [x] Load Mockito as a Java agent in the test build; it currently attaches itself at runtime,
   which future JDK versions will block
 
 ## Before version 1.0

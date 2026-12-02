@@ -19,6 +19,8 @@
 
     <properties>
         <java.version>21</java.version>
+        <!-- Empty unless another plugin adds JVM arguments for the tests; extended below with the Mockito agent -->
+        <argLine/>
         <!-- spring-boot:run is local development; data commands replace this on the command line -->
         <spring-boot.run.profiles>dev</spring-boot.run.profiles>
         <swagger-parser.version>2.1.48</swagger-parser.version>
@@ -156,10 +158,35 @@
                 <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>
 
+            <!-- Exposes the path of each dependency jar as a property, used below to load Mockito as an agent -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>properties</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Loads Mockito as a Java agent; attaching itself at runtime will be blocked by future JDKs -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <argLine>@{argLine} -javaagent:${org.mockito:mockito-core:jar}</argLine>
+                </configuration>
+            </plugin>
+
             <!-- Runs the *IT tests, which call the running application over HTTP, after the unit tests -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-failsafe-plugin</artifactId>
+                <configuration>
+                    <argLine>@{argLine} -javaagent:${org.mockito:mockito-core:jar}</argLine>
+                </configuration>
             </plugin>
 
             <!-- Contract-first: API interfaces and DTOs are generated from openapi.yaml on every build -->
