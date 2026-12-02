@@ -165,7 +165,7 @@ class PersonControllerTest {
     @Test
     void listsOnePageOfPersons() {
         Person teach = stored(new Person("Edward Teach", Gender.MALE), ID, 0);
-        given(service.list(PersonFilter.NONE, 1, 10)).willReturn(new PageImpl<>(List.of(teach), PageRequest.of(1, 10), 11));
+        given(service.list(PersonFilter.NONE, PersonOrder.BY_NAME, 1, 10)).willReturn(new PageImpl<>(List.of(teach), PageRequest.of(1, 10), 11));
 
         assertThat(mvc.get().uri("/api/v1/persons?page=1&size=10"))
                 .hasStatusOk()
@@ -183,7 +183,7 @@ class PersonControllerTest {
     @Test
     void tagsPageWithDatasetVersion() {
         given(service.version()).willReturn(57L);
-        given(service.list(PersonFilter.NONE, 0, 20)).willReturn(new PageImpl<>(List.of(), PageRequest.of(0, 20), 0));
+        given(service.list(PersonFilter.NONE, PersonOrder.BY_NAME, 0, 20)).willReturn(new PageImpl<>(List.of(), PageRequest.of(0, 20), 0));
 
         assertThat(mvc.get().uri("/api/v1/persons"))
                 .hasStatusOk()
@@ -198,7 +198,7 @@ class PersonControllerTest {
     /** Uses page 0 and 20 persons per page when the client does not ask for anything else. */
     @Test
     void usesDefaultPaging() {
-        given(service.list(PersonFilter.NONE, 0, 20)).willReturn(new PageImpl<>(List.of(), PageRequest.of(0, 20), 0));
+        given(service.list(PersonFilter.NONE, PersonOrder.BY_NAME, 0, 20)).willReturn(new PageImpl<>(List.of(), PageRequest.of(0, 20), 0));
 
         assertThat(mvc.get().uri("/api/v1/persons")).hasStatusOk();
     }
@@ -206,17 +206,29 @@ class PersonControllerTest {
     /** Passes every filter in the query on to the service. */
     @Test
     void passesFiltersToService() {
-        given(service.list(new PersonFilter(Gender.FEMALE, "IT", "livia", -20), 0, 20))
+        given(service.list(new PersonFilter(Gender.FEMALE, "IT", "livia", -20), PersonOrder.BY_NAME, 0, 20))
                 .willReturn(new PageImpl<>(List.of(), PageRequest.of(0, 20), 0));
 
         assertThat(mvc.get().uri("/api/v1/persons?gender=FEMALE&birthCountry=IT&name=livia&aliveIn=-20")).hasStatusOk();
-        then(service).should().list(new PersonFilter(Gender.FEMALE, "IT", "livia", -20), 0, 20);
+        then(service).should().list(new PersonFilter(Gender.FEMALE, "IT", "livia", -20), PersonOrder.BY_NAME, 0, 20);
     }
 
-    /** Answers 400 for filters the contract does not allow, naming the parameter. */
+    /** Passes the order in the query on to the service, descending when it starts with a minus. */
+    @Test
+    void passesOrderToService() {
+        PersonOrder youngestFirst = new PersonOrder(PersonOrder.By.BIRTH, true);
+        given(service.list(PersonFilter.NONE, youngestFirst, 0, 20))
+                .willReturn(new PageImpl<>(List.of(), PageRequest.of(0, 20), 0));
+
+        assertThat(mvc.get().uri("/api/v1/persons?sort=-birth")).hasStatusOk();
+        then(service).should().list(PersonFilter.NONE, youngestFirst, 0, 20);
+    }
+
+    /** Answers 400 for filters and orders the contract does not allow. */
     @Test
     void answersBadRequestForInvalidFilters() {
-        for (String query : List.of("gender=WOMAN", "birthCountry=it", "birthCountry=ITA", "name=", "aliveIn=1.5")) {
+        for (String query : List.of("gender=WOMAN", "birthCountry=it", "birthCountry=ITA", "name=", "aliveIn=1.5",
+                "sort=age", "sort=Birth", "sort=--name")) {
             assertThat(mvc.get().uri("/api/v1/persons?" + query))
                     .as(query)
                     .hasStatus(HttpStatus.BAD_REQUEST)

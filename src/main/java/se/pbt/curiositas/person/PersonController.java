@@ -51,21 +51,21 @@ public class PersonController implements PersonsApi {
     }
 
     /**
-     * Returns one page of the persons that meet the filters, ordered by name, tagged with the
+     * Returns one page of the persons that meet the filters, in the order asked for, tagged with the
      * version of the dataset. The version is read first, so the tag is never newer than the page;
      * Spring answers 304 when the client already has it.
      */
     @Override
     public ResponseEntity<PersonPageDto> listPersons(Integer page, Integer size, GenderDto gender,
                                                      String birthCountry, String name, Integer aliveIn,
-                                                     String ifNoneMatch) {
+                                                     String sort, String ifNoneMatch) {
         String eTag = datasetETag.of(service.version());
         PersonFilter filter = new PersonFilter(gender == null ? null : Gender.valueOf(gender.name()),
                 birthCountry, name, aliveIn);
         return ResponseEntity.ok()
                 .eTag(eTag)
                 .contentType(MediaType.APPLICATION_JSON)
-                .body(PersonMapper.toDto(service.list(filter, page, size)));
+                .body(PersonMapper.toDto(service.list(filter, PersonOrder.parse(sort), page, size)));
     }
 
     /**

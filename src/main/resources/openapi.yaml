@@ -53,8 +53,8 @@ paths:
       operationId: listPersons
       summary: List persons
       description: |
-        Returns one page of persons, ordered by name. The filters narrow the list; every filter
-        given must hold. Send the ETag of an earlier response in `If-None-Match` to get 304 Not
+        Returns one page of persons, ordered by name unless `sort` says otherwise. The filters
+        narrow the list; every filter given must hold. Send the ETag of an earlier response in `If-None-Match` to get 304 Not
         Modified instead, when nothing in the dataset has changed.
       parameters:
         - $ref: '#/components/parameters/Page'
@@ -92,6 +92,18 @@ paths:
             type: integer
             format: int32
             example: -43
+        - name: sort
+          in: query
+          description: |
+            The order: `name`, `birth` or `death`, with a leading `-` for descending, such as
+            `-birth` for the youngest first. Dates are ordered by year, month and day, where the
+            year of an uncertain date is its middle year. Unknown dates come last in both
+            directions. Ties are ordered by name.
+          schema:
+            type: string
+            pattern: '^-?(name|birth|death)$'
+            default: name
+            example: birth
         - $ref: '#/components/parameters/IfNoneMatch'
       responses:
         '200':

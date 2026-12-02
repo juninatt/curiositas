@@ -9,7 +9,7 @@ import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.equalTo;
 
 /**
- * Verifies the filters of the person list from end to end, as a client uses them, with every
+ * Verifies the filters and orders of the person list from end to end, as a client uses them, with every
  * exchange checked against the contract.
  */
 class PersonFilterIT extends ApiTestBase {
@@ -75,6 +75,22 @@ class PersonFilterIT extends ApiTestBase {
                 .when().get("/persons")
                 .then().statusCode(200)
                 .body("content.name", contains("Seneca"));
+    }
+
+    /** Orders the list by birth, oldest or youngest first, with unknown births last both ways. */
+    @Test
+    void ordersByBirth() {
+        create("{ \"name\": \"Julius Caesar\", \"birth\": { \"year\": -99, \"month\": 7 }, \"gender\": \"MALE\" }");
+        create("{ \"name\": \"Augustus\", \"birth\": { \"year\": -62, \"month\": 9, \"day\": 23 }, \"gender\": \"MALE\" }");
+
+        client().queryParam("sort", "birth").queryParam("size", 3)
+                .when().get("/persons")
+                .then().statusCode(200)
+                .body("content.name", contains("Julius Caesar", "Augustus", "Agrippina the Younger"));
+        client().queryParam("sort", "-birth").queryParam("size", 2)
+                .when().get("/persons")
+                .then().statusCode(200)
+                .body("content.name", contains("Augustus", "Julius Caesar"));
     }
 
     /** Answers 400 with the parameter named when a filter breaks the contract. */

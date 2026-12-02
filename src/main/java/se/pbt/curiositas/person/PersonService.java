@@ -3,7 +3,6 @@ package se.pbt.curiositas.person;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import se.pbt.curiositas.date.HistoricalDate;
@@ -19,9 +18,6 @@ import java.util.function.Consumer;
 @Service
 @Transactional(readOnly = true)
 public class PersonService {
-
-    /** Orders by name, with the id as tie-breaker so pages stay stable when names are equal. */
-    private static final Sort BY_NAME = Sort.by("name").and(Sort.by("id"));
 
     private final PersonRepository repository;
     private final PersonHistory history;
@@ -41,15 +37,16 @@ public class PersonService {
     }
 
     /**
-     * Returns one page of the persons that meet the filter, ordered by name.
+     * Returns one page of the persons that meet the filter, in the given order.
      *
      * @param filter the conditions every person listed must meet
+     * @param order  the order of the list
      * @param page   the page number, starting at 0
      * @param size   the number of persons per page
      * @return the persons on that page
      */
-    public Page<Person> list(PersonFilter filter, int page, int size) {
-        return repository.findAll(PersonSpecifications.matching(filter), PageRequest.of(page, size, BY_NAME));
+    public Page<Person> list(PersonFilter filter, PersonOrder order, int page, int size) {
+        return repository.findAll(PersonSpecifications.matching(filter), PageRequest.of(page, size, order.toSort()));
     }
 
     /**
@@ -67,7 +64,7 @@ public class PersonService {
      * @return all persons, ordered by name
      */
     public List<Person> listAll() {
-        return repository.findAll(BY_NAME);
+        return repository.findAll(PersonOrder.BY_NAME.toSort());
     }
 
     /**

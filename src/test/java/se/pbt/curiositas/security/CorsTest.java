@@ -13,6 +13,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 import se.pbt.curiositas.person.PersonController;
 import se.pbt.curiositas.person.PersonFilter;
+import se.pbt.curiositas.person.PersonOrder;
 import se.pbt.curiositas.person.PersonService;
 import se.pbt.curiositas.web.DatasetETag;
 
@@ -48,7 +49,7 @@ class CorsTest {
     @Test
     void letsOtherSitesRead() {
         given(service.version()).willReturn(57L);
-        given(service.list(PersonFilter.NONE, 0, 20)).willReturn(new PageImpl<>(List.of(), PageRequest.of(0, 20), 0));
+        given(service.list(PersonFilter.NONE, PersonOrder.BY_NAME, 0, 20)).willReturn(new PageImpl<>(List.of(), PageRequest.of(0, 20), 0));
 
         assertThat(mvc.get().uri("/api/v1/persons").header(HttpHeaders.ORIGIN, OTHER_SITE))
                 .hasStatusOk()
@@ -109,7 +110,7 @@ class CorsTest {
     /** Adds no browser headers to requests that do not come from a web page, such as curl. */
     @Test
     void leavesOtherClientsAlone() {
-        given(service.list(PersonFilter.NONE, 0, 20)).willReturn(new PageImpl<>(List.of(), PageRequest.of(0, 20), 0));
+        given(service.list(PersonFilter.NONE, PersonOrder.BY_NAME, 0, 20)).willReturn(new PageImpl<>(List.of(), PageRequest.of(0, 20), 0));
 
         assertThat(mvc.get().uri("/api/v1/persons"))
                 .hasStatusOk()
