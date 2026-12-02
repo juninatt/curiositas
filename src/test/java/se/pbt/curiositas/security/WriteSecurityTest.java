@@ -16,6 +16,7 @@ import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 import se.pbt.curiositas.person.PersonController;
+import se.pbt.curiositas.person.PersonFilter;
 import se.pbt.curiositas.person.PersonService;
 import se.pbt.curiositas.person.StoredPersons;
 import se.pbt.curiositas.web.DatasetETag;
@@ -49,7 +50,7 @@ class WriteSecurityTest {
     /** Lets anyone read without logging in. */
     @Test
     void allowsReadingWithoutCredentials() {
-        given(service.list(0, 20)).willReturn(new PageImpl<>(List.of(), PageRequest.of(0, 20), 0));
+        given(service.list(PersonFilter.NONE, 0, 20)).willReturn(new PageImpl<>(List.of(), PageRequest.of(0, 20), 0));
 
         assertThat(mvc.get().uri("/api/v1/persons")).hasStatusOk();
     }

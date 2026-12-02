@@ -84,7 +84,7 @@ drift from the documentation.
 
 | Method and path | Purpose | Login |
 |---|---|---|
-| `GET /api/v1/persons?page=0&size=20` | List persons, ordered by name | No |
+| `GET /api/v1/persons?page=0&size=20` | List persons, ordered by name; filter with `gender`, `birthCountry` and `name`, for example `?gender=FEMALE&name=agrippina` | No |
 | `GET /api/v1/persons/{id}` | Get one person, with its version as `ETag` | No |
 | `POST /api/v1/persons` | Create a person | Yes |
 | `PUT /api/v1/persons/{id}` | Replace a person; requires `If-Match` with the latest `ETag` | Yes |
@@ -102,6 +102,9 @@ curl -u admin:choose-a-password -X POST http://localhost:8080/api/v1/persons \
        "birth": {"year": 1680, "uncertaintyYears": 5}, "death": {"year": 1718, "month": 11, "day": 22},
        "gender": "MALE"}'
 ```
+
+Filters narrow the list, and every filter given must hold. `name` finds a part of the name or of
+another name, ignoring case and accents, so `?name=blackbeard` finds Edward Teach.
 
 The response adds derived values that are calculated on every request and never stored, such as
 `"display": "1680 ± 5"` for the birth and `"ageAtDeath": {"min": 32, "max": 43}`.

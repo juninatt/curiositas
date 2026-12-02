@@ -41,14 +41,15 @@ public class PersonService {
     }
 
     /**
-     * Returns one page of persons, ordered by name.
+     * Returns one page of the persons that meet the filter, ordered by name.
      *
-     * @param page the page number, starting at 0
-     * @param size the number of persons per page
+     * @param filter the conditions every person listed must meet
+     * @param page   the page number, starting at 0
+     * @param size   the number of persons per page
      * @return the persons on that page
      */
-    public Page<Person> list(int page, int size) {
-        return repository.findAll(PageRequest.of(page, size, BY_NAME));
+    public Page<Person> list(PersonFilter filter, int page, int size) {
+        return repository.findAll(PersonSpecifications.matching(filter), PageRequest.of(page, size, BY_NAME));
     }
 
     /**

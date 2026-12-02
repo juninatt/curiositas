@@ -3,6 +3,7 @@ package se.pbt.curiositas.person;
 import jakarta.persistence.QueryHint;
 import org.hibernate.jpa.HibernateHints;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.jpa.repository.QueryHints;
 import org.springframework.data.repository.query.Param;
@@ -17,7 +18,7 @@ import java.util.UUID;
  * <p>The duplicate lookups do not flush pending changes first. They run while a replacement is
  * being checked, and that unchecked replacement must not reach the database before the check.
  */
-public interface PersonRepository extends JpaRepository<Person, UUID> {
+public interface PersonRepository extends JpaRepository<Person, UUID>, JpaSpecificationExecutor<Person> {
 
     /**
      * Finds the person with the given Wikidata id.

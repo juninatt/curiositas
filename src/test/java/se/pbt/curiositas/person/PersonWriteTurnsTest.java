@@ -102,12 +102,12 @@ class PersonWriteTurnsTest {
         }));
         assertThat(writeHasStarted.await(LONG_WAIT_S, TimeUnit.SECONDS)).isTrue();
 
-        Future<Long> read = threads.submit(() -> service.list(0, 20).getTotalElements());
+        Future<Long> read = threads.submit(() -> service.list(PersonFilter.NONE, 0, 20).getTotalElements());
 
         assertThat(read.get(SHORT_WAIT_MS, TimeUnit.MILLISECONDS)).isZero();
         writeMayCommit.countDown();
         write.get(LONG_WAIT_S, TimeUnit.SECONDS);
-        assertThat(service.list(0, 20).getTotalElements()).isEqualTo(1);
+        assertThat(service.list(PersonFilter.NONE, 0, 20).getTotalElements()).isEqualTo(1);
     }
 
     /** Returns the sequence number of the person's first revision. */

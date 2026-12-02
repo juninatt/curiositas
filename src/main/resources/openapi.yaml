@@ -53,11 +53,34 @@ paths:
       operationId: listPersons
       summary: List persons
       description: |
-        Returns one page of persons, ordered by name. Send the ETag of an earlier response in
-        `If-None-Match` to get 304 Not Modified instead, when nothing in the dataset has changed.
+        Returns one page of persons, ordered by name. The filters narrow the list; every filter
+        given must hold. Send the ETag of an earlier response in `If-None-Match` to get 304 Not
+        Modified instead, when nothing in the dataset has changed.
       parameters:
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/Size'
+        - name: gender
+          in: query
+          description: Only persons of this gender
+          schema:
+            $ref: '#/components/schemas/Gender'
+        - name: birthCountry
+          in: query
+          description: Only persons born in this modern country, as an ISO 3166-1 alpha-2 code
+          schema:
+            type: string
+            pattern: '^[A-Z]{2}$'
+            example: IT
+        - name: name
+          in: query
+          description: |
+            Only persons whose name or other name contains this text, ignoring case and accents,
+            so "blackbeard" finds Edward Teach and "nis" finds a person born in Niš
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 200
+            example: caesar
         - $ref: '#/components/parameters/IfNoneMatch'
       responses:
         '200':

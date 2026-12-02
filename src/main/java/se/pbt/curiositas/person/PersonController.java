@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import se.pbt.curiositas.api.PersonsApi;
+import se.pbt.curiositas.api.model.GenderDto;
 import se.pbt.curiositas.api.model.PersonDto;
 import se.pbt.curiositas.api.model.PersonInputDto;
 import se.pbt.curiositas.api.model.PersonPageDto;
@@ -50,17 +51,19 @@ public class PersonController implements PersonsApi {
     }
 
     /**
-     * Returns one page of persons, ordered by name, tagged with the version of the dataset. The
-     * version is read first, so the tag is never newer than the page; Spring answers 304 when the
-     * client already has it.
+     * Returns one page of the persons that meet the filters, ordered by name, tagged with the
+     * version of the dataset. The version is read first, so the tag is never newer than the page;
+     * Spring answers 304 when the client already has it.
      */
     @Override
-    public ResponseEntity<PersonPageDto> listPersons(Integer page, Integer size, String ifNoneMatch) {
+    public ResponseEntity<PersonPageDto> listPersons(Integer page, Integer size, GenderDto gender,
+                                                     String birthCountry, String name, String ifNoneMatch) {
         String eTag = datasetETag.of(service.version());
+        PersonFilter filter = new PersonFilter(gender == null ? null : Gender.valueOf(gender.name()), birthCountry, name);
         return ResponseEntity.ok()
                 .eTag(eTag)
                 .contentType(MediaType.APPLICATION_JSON)
-                .body(PersonMapper.toDto(service.list(page, size)));
+                .body(PersonMapper.toDto(service.list(filter, page, size)));
     }
 
     /**
