@@ -3,7 +3,7 @@
   "packages": {
     ".": {
       "release-type": "maven",
-      "package-name": "curiositas",
+      "package-name": "history-refinery",
       "include-component-in-tag": false,
       "initial-version": "0.1.0",
       "skip-snapshot": true,

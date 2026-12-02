@@ -10,10 +10,10 @@
     </parent>
 
     <groupId>se.pbt</groupId>
-    <artifactId>curiositas</artifactId>
+    <artifactId>history-refinery</artifactId>
     <!-- Managed by release-please, do not edit by hand. -->
     <version>1.0.0</version>
-    <name>curiositas</name>
+    <name>history-refinery</name>
     <description>A curated, versioned dataset of history with honest uncertainty, published through a REST API</description>
     <url>https://github.com/juninatt/Curiositas</url>
 

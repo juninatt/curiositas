@@ -1,6 +1,6 @@
 spring:
   application:
-    name: curiositas
+    name: history-refinery
   jpa:
     # Keep database access inside the service layer instead of during view rendering.
     open-in-view: false
