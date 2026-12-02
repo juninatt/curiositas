@@ -22,7 +22,7 @@ public class DatasetETag {
      *
      * @param release the version of this release, filled in from the build
      */
-    public DatasetETag(@Value("${curiositas.release}") String release) {
+    public DatasetETag(@Value("${refinery.release}") String release) {
         this.release = release;
     }
 

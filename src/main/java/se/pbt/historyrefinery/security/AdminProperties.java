@@ -8,13 +8,13 @@ import org.springframework.validation.annotation.Validated;
 /**
  * The account allowed to change data. The password has no default, so the application refuses to
  * start without one instead of running with a guessable password. It is normally given through
- * the environment variable {@code CURIOSITAS_ADMIN_PASSWORD}.
+ * the environment variable {@code REFINERY_ADMIN_PASSWORD}.
  *
  * @param username the admin's username, "admin" unless configured otherwise
  * @param password the admin's password, required
  */
 @Validated
-@ConfigurationProperties("curiositas.admin")
+@ConfigurationProperties("refinery.admin")
 public record AdminProperties(
         @DefaultValue("admin") @NotBlank String username,
         @NotBlank String password) {

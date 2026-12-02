@@ -10,7 +10,7 @@ import java.nio.file.Path;
  *
  * @param directory the data folder, "data" in the project unless configured otherwise
  */
-@ConfigurationProperties("curiositas.data")
+@ConfigurationProperties("refinery.data")
 public record DataProperties(@DefaultValue("data") Path directory) {
 
     /** Returns the folder holding one JSON file per person. */

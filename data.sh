@@ -8,4 +8,4 @@ if [ -z "$1" ]; then
 fi
 cd "$(dirname "$0")" || exit 1
 exec ./mvnw --quiet --batch-mode spring-boot:run -Dspring-boot.run.profiles=data-command \
-    "-Dspring-boot.run.arguments=--curiositas.data.command=$1"
+    "-Dspring-boot.run.arguments=--refinery.data.command=$1"

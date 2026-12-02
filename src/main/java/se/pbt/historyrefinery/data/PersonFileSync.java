@@ -15,11 +15,11 @@ import se.pbt.historyrefinery.person.PersonsChangedEvent;
  *
  * <p>The files are written just before the database change is committed. If writing fails, the
  * exception rolls the database change back, so the files and the database never disagree.
- * Switched on with {@code curiositas.data.sync=true}, which only the local {@code dev} profile
+ * Switched on with {@code refinery.data.sync=true}, which only the local {@code dev} profile
  * does; tests, data commands and deployments never write to the data folder.
  */
 @Component
-@ConditionalOnBooleanProperty("curiositas.data.sync")
+@ConditionalOnBooleanProperty("refinery.data.sync")
 public class PersonFileSync {
 
     private static final Logger log = LoggerFactory.getLogger(PersonFileSync.class);

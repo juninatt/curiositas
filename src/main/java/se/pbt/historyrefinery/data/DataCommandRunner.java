@@ -15,11 +15,11 @@ import java.io.PrintStream;
 /**
  * Runs one data command, such as {@code export}, {@code import}, {@code check} or {@code fetch}, and then
  * stops the application. Started through {@code data.cmd} or {@code data.sh}, which set
- * {@code curiositas.data.command}; the application then runs without a web server, so commands
+ * {@code refinery.data.command}; the application then runs without a web server, so commands
  * work even when the server could not start.
  */
 @Component
-@ConditionalOnProperty("curiositas.data.command")
+@ConditionalOnProperty("refinery.data.command")
 public class DataCommandRunner implements ApplicationRunner {
 
     private final DataProperties properties;
@@ -42,12 +42,12 @@ public class DataCommandRunner implements ApplicationRunner {
      * @param importer   makes the database match the files
      * @param fetcher    writes the persons of every theme from Wikidata to the files
      * @param context    the application, stopped when the command is done
-     * @param command    the command to run, from {@code curiositas.data.command}
+     * @param command    the command to run, from {@code refinery.data.command}
      */
     public DataCommandRunner(DataProperties properties, PersonService persons, PersonHistory history,
                              PersonExporter exporter, PersonImporter importer, PersonFetcher fetcher,
                              ConfigurableApplicationContext context,
-                             @Value("${curiositas.data.command}") String command) {
+                             @Value("${refinery.data.command}") String command) {
         this.properties = properties;
         this.persons = persons;
         this.history = history;

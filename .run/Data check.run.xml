@@ -5,7 +5,7 @@
     <module name="curiositas" />
     <!-- Keeps IntelliJ from attaching to a process that ends within a second, which only logs an error -->
     <option name="VM_PARAMETERS" value="-XX:+DisableAttachMechanism" />
-    <option name="PROGRAM_PARAMETERS" value="--spring.profiles.active=data-command --curiositas.data.command=check" />
+    <option name="PROGRAM_PARAMETERS" value="--spring.profiles.active=data-command --refinery.data.command=check" />
     <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
     <method v="2">
       <option name="Make" enabled="true" />

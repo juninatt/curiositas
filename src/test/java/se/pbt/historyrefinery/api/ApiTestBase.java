@@ -31,7 +31,7 @@ import java.nio.charset.StandardCharsets;
  * {@code ...BreakingContract} methods, which check only the response.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
-        properties = "curiositas.admin.password=" + ApiTestBase.ADMIN_PASSWORD)
+        properties = "refinery.admin.password=" + ApiTestBase.ADMIN_PASSWORD)
 @Import(TestcontainersConfiguration.class)
 abstract class ApiTestBase {
 

@@ -21,14 +21,14 @@ class AdminPropertiesTest {
     void refusesToStartWithoutPassword() {
         contextRunner.run(context -> assertThat(context)
                 .getFailure()
-                .hasStackTraceContaining("curiositas.admin")
+                .hasStackTraceContaining("refinery.admin")
                 .hasStackTraceContaining("password"));
     }
 
     /** Uses "admin" as username unless another one is configured. */
     @Test
     void defaultsUsernameToAdmin() {
-        contextRunner.withPropertyValues("curiositas.admin.password=secret")
+        contextRunner.withPropertyValues("refinery.admin.password=secret")
                 .run(context -> assertThat(context.getBean(AdminProperties.class))
                         .isEqualTo(new AdminProperties("admin", "secret")));
     }

@@ -36,7 +36,7 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
  */
 @WebMvcTest(PersonController.class)
 @Import({SecurityConfig.class, DatasetETag.class})
-@TestPropertySource(properties = "curiositas.admin.password=test-password")
+@TestPropertySource(properties = "refinery.admin.password=test-password")
 class WriteSecurityTest {
 
     private static final String PERSON = "/api/v1/persons/7f1c8a52-0d1e-4f4b-9a7e-3c2b1d0e9f8a";

@@ -15,7 +15,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * Verifies that the development preview is the start page and is open to everyone, since it is
  * the quickest way to see that data flows from the database through the API.
  */
-@SpringBootTest(properties = "curiositas.admin.password=test-password")
+@SpringBootTest(properties = "refinery.admin.password=test-password")
 @AutoConfigureMockMvc
 @Import(TestcontainersConfiguration.class)
 class PreviewPageTest {

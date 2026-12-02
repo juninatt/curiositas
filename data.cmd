@@ -7,7 +7,7 @@ if "%~1"=="" (
     exit /b 1
 )
 pushd "%~dp0"
-call "%~dp0mvnw.cmd" --quiet --batch-mode spring-boot:run "-Dspring-boot.run.profiles=data-command" "-Dspring-boot.run.arguments=--curiositas.data.command=%~1"
+call "%~dp0mvnw.cmd" --quiet --batch-mode spring-boot:run "-Dspring-boot.run.profiles=data-command" "-Dspring-boot.run.arguments=--refinery.data.command=%~1"
 set EXIT_CODE=%ERRORLEVEL%
 popd
 exit /b %EXIT_CODE%

@@ -44,10 +44,10 @@ Anyone can read data, but writing requires the admin account (username `admin`).
 refuses to start without an admin password, which is given through an environment variable:
 
 ```bash
-export CURIOSITAS_ADMIN_PASSWORD=choose-a-password
+export REFINERY_ADMIN_PASSWORD=choose-a-password
 ```
 
-On Windows in PowerShell: `$env:CURIOSITAS_ADMIN_PASSWORD = "choose-a-password"`.
+On Windows in PowerShell: `$env:REFINERY_ADMIN_PASSWORD = "choose-a-password"`.
 
 ```bash
 ./mvnw spring-boot:run

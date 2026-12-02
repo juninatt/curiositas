@@ -60,8 +60,8 @@ class PersonFileSyncTest {
     /** Points the data folder to a temporary folder and switches the sync on. */
     @DynamicPropertySource
     static void dataFolder(DynamicPropertyRegistry registry) {
-        registry.add("curiositas.data.directory", DATA::toString);
-        registry.add("curiositas.data.sync", () -> "true");
+        registry.add("refinery.data.directory", DATA::toString);
+        registry.add("refinery.data.sync", () -> "true");
     }
 
     /** Removes the persons, revisions and files a test left behind, since nothing is rolled back. */

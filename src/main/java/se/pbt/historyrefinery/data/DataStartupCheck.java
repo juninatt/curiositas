@@ -16,7 +16,7 @@ import se.pbt.historyrefinery.person.PersonRepository;
  * are how differences are fixed, run without it.
  */
 @Component
-@ConditionalOnBooleanProperty("curiositas.data.sync")
+@ConditionalOnBooleanProperty("refinery.data.sync")
 public class DataStartupCheck implements SmartInitializingSingleton {
 
     private final PersonRepository repository;

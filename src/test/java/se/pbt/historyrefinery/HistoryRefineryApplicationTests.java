@@ -4,7 +4,12 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.core.env.ConfigurableEnvironment;
+import org.springframework.core.env.EnumerablePropertySource;
 import org.springframework.core.env.Environment;
+
+import java.util.Arrays;
+import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -13,7 +18,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * configuration errors early.
  */
 @Import(TestcontainersConfiguration.class)
-@SpringBootTest(properties = "curiositas.admin.password=test-password")
+@SpringBootTest(properties = "refinery.admin.password=test-password")
 class HistoryRefineryApplicationTests {
 
     @Autowired
@@ -32,8 +37,23 @@ class HistoryRefineryApplicationTests {
     void appliesConfiguration() {
         assertThat(environment.getProperty("spring.jpa.open-in-view")).isEqualTo("false");
         assertThat(environment.getProperty("spring.jpa.hibernate.ddl-auto")).isEqualTo("validate");
-        assertThat(environment.getProperty("curiositas.release"))
+        assertThat(environment.getProperty("refinery.release"))
                 .as("filled in from pom.xml by the build")
                 .matches("\\d+\\.\\d+\\.\\d+.*");
+    }
+
+    /**
+     * Checks that no setting still uses the old prefix "curiositas.", which the application no
+     * longer reads, so a forgotten one would be ignored without a warning.
+     */
+    @Test
+    void usesNoSettingsWithOldName() {
+        List<String> oldSettings = ((ConfigurableEnvironment) environment).getPropertySources().stream()
+                .filter(EnumerablePropertySource.class::isInstance)
+                .flatMap(source -> Arrays.stream(((EnumerablePropertySource<?>) source).getPropertyNames()))
+                .filter(name -> name.startsWith("curiositas."))
+                .toList();
+
+        assertThat(oldSettings).isEmpty();
     }
 }

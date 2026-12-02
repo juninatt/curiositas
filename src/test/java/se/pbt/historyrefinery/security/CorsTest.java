@@ -33,7 +33,7 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
  */
 @WebMvcTest(PersonController.class)
 @Import({SecurityConfig.class, DatasetETag.class})
-@TestPropertySource(properties = {"curiositas.admin.password=test-password", "curiositas.release=test"})
+@TestPropertySource(properties = {"refinery.admin.password=test-password", "refinery.release=test"})
 class CorsTest {
 
     private static final String OTHER_SITE = "https://conspectus.example";

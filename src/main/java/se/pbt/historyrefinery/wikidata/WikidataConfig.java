@@ -32,7 +32,7 @@ public class WikidataConfig {
      * @return the client
      */
     @Bean
-    WikidataClient wikidataClient(WikidataProperties properties, @Value("${curiositas.release}") String release) {
+    WikidataClient wikidataClient(WikidataProperties properties, @Value("${refinery.release}") String release) {
         HttpClient http = HttpClient.newBuilder()
                 .connectTimeout(properties.timeout())
                 .followRedirects(HttpClient.Redirect.NORMAL)
@@ -49,7 +49,7 @@ public class WikidataConfig {
      * @param apiUrl  the address of Wikidata's API
      * @param timeout how long to wait for Wikidata to connect and to answer
      */
-    @ConfigurationProperties("curiositas.wikidata")
+    @ConfigurationProperties("refinery.wikidata")
     public record WikidataProperties(
             @DefaultValue("https://www.wikidata.org/w/api.php") URI apiUrl,
             @DefaultValue("30s") Duration timeout) {

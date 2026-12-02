@@ -37,7 +37,7 @@ import static se.pbt.historyrefinery.person.StoredPersons.storedRevision;
  */
 @WebMvcTest(PersonController.class)
 @Import({SecurityConfig.class, DatasetETag.class})
-@TestPropertySource(properties = {"curiositas.admin.password=test-password", "curiositas.release=test"})
+@TestPropertySource(properties = {"refinery.admin.password=test-password", "refinery.release=test"})
 class PersonControllerTest {
 
     private static final UUID ID = UUID.fromString("7f1c8a52-0d1e-4f4b-9a7e-3c2b1d0e9f8a");

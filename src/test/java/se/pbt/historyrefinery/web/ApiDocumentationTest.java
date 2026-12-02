@@ -18,7 +18,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * Verifies that the API documentation is reachable without logging in, since it is how visitors
  * and future clients learn the API.
  */
-@SpringBootTest(properties = "curiositas.admin.password=test-password")
+@SpringBootTest(properties = "refinery.admin.password=test-password")
 @AutoConfigureMockMvc
 @Import(TestcontainersConfiguration.class)
 class ApiDocumentationTest {

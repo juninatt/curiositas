@@ -31,7 +31,7 @@ import static se.pbt.historyrefinery.person.StoredPersons.storedRevision;
  */
 @WebMvcTest(DatasetController.class)
 @Import({SecurityConfig.class, DatasetETag.class})
-@TestPropertySource(properties = {"curiositas.admin.password=test-password", "curiositas.release=test"})
+@TestPropertySource(properties = {"refinery.admin.password=test-password", "refinery.release=test"})
 class DatasetControllerTest {
 
     @Autowired
