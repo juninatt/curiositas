@@ -9,9 +9,12 @@ package se.pbt.curiositas.person;
  *                     or {@code null} for all
  * @param name         only persons whose name or other name contains this text, ignoring case
  *                     and accents, or {@code null} for all
+ * @param aliveIn      only persons who may have been alive in this astronomical year, or
+ *                     {@code null} for all; see {@link PersonSpecifications} for how uncertain
+ *                     and unknown dates count
  */
-public record PersonFilter(Gender gender, String birthCountry, String name) {
+public record PersonFilter(Gender gender, String birthCountry, String name, Integer aliveIn) {
 
     /** No conditions: every person. */
-    public static final PersonFilter NONE = new PersonFilter(null, null, null);
+    public static final PersonFilter NONE = new PersonFilter(null, null, null, null);
 }

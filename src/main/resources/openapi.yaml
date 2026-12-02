@@ -81,6 +81,17 @@ paths:
             minLength: 1
             maxLength: 200
             example: caesar
+        - name: aliveIn
+          in: query
+          description: |
+            Only persons who may have been alive in this astronomical year, where 0 is 1 BC and
+            -43 is 44 BC. Uncertainty counts: a person born 1697 ± 5 may have been alive from 1692.
+            A person whose birth or death is unknown counts only for the years of their floruit,
+            since a lifespan is never guessed.
+          schema:
+            type: integer
+            format: int32
+            example: -43
         - $ref: '#/components/parameters/IfNoneMatch'
       responses:
         '200':

@@ -57,6 +57,26 @@ class PersonFilterIT extends ApiTestBase {
                 .body("content", empty());
     }
 
+    /** Finds the persons who may have been alive in a year before Christ, uncertainty included. */
+    @Test
+    void findsPersonsAliveInYear() {
+        create("""
+                { "name": "Julius Caesar", "birth": { "year": -99, "month": 7 },
+                  "death": { "year": -43, "month": 3, "day": 15 }, "gender": "MALE" }""");
+        create("""
+                { "name": "Seneca", "birth": { "year": -3, "uncertaintyYears": 5 },
+                  "death": { "year": 65 }, "gender": "MALE" }""");
+
+        client().queryParam("aliveIn", -43)
+                .when().get("/persons")
+                .then().statusCode(200)
+                .body("content.name", contains("Julius Caesar"));
+        client().queryParam("aliveIn", -8)
+                .when().get("/persons")
+                .then().statusCode(200)
+                .body("content.name", contains("Seneca"));
+    }
+
     /** Answers 400 with the parameter named when a filter breaks the contract. */
     @Test
     void answersBadRequestForInvalidFilter() {

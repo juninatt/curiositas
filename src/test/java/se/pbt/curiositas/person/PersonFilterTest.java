@@ -55,51 +55,51 @@ class PersonFilterTest {
     /** Keeps only persons of the given gender. */
     @Test
     void filtersByGender() {
-        assertThat(names(new PersonFilter(Gender.FEMALE, null, null)))
+        assertThat(names(new PersonFilter(Gender.FEMALE, null, null, null)))
                 .containsExactly("Agrippina the Younger", "Hélène Boucher", "Livia");
     }
 
     /** Keeps only persons born in the given country. */
     @Test
     void filtersByBirthCountry() {
-        assertThat(names(new PersonFilter(null, "IT", null))).containsExactly("Livia");
+        assertThat(names(new PersonFilter(null, "IT", null, null))).containsExactly("Livia");
     }
 
     /** Requires every condition to hold. */
     @Test
     void combinesConditions() {
-        assertThat(names(new PersonFilter(Gender.FEMALE, "DE", null))).containsExactly("Agrippina the Younger");
-        assertThat(names(new PersonFilter(Gender.MALE, "IT", null))).isEmpty();
+        assertThat(names(new PersonFilter(Gender.FEMALE, "DE", null, null))).containsExactly("Agrippina the Younger");
+        assertThat(names(new PersonFilter(Gender.MALE, "IT", null, null))).isEmpty();
     }
 
     /** Finds a name by any part of it, in any case. */
     @Test
     void findsNameByPartInAnyCase() {
-        assertThat(names(new PersonFilter(null, null, "AGRIPP"))).containsExactly("Agrippina the Younger");
-        assertThat(names(new PersonFilter(null, null, "younger"))).containsExactly("Agrippina the Younger");
+        assertThat(names(new PersonFilter(null, null, "AGRIPP", null))).containsExactly("Agrippina the Younger");
+        assertThat(names(new PersonFilter(null, null, "younger", null))).containsExactly("Agrippina the Younger");
     }
 
     /** Ignores accents both in the search and in the name. */
     @Test
     void ignoresAccents() {
-        assertThat(names(new PersonFilter(null, null, "helene"))).containsExactly("Hélène Boucher");
-        assertThat(names(new PersonFilter(null, null, "HÉLÈNE"))).containsExactly("Hélène Boucher");
+        assertThat(names(new PersonFilter(null, null, "helene", null))).containsExactly("Hélène Boucher");
+        assertThat(names(new PersonFilter(null, null, "HÉLÈNE", null))).containsExactly("Hélène Boucher");
     }
 
     /** Finds a person by another name, and lists the person once even when several names match. */
     @Test
     void findsOtherNamesOnce() {
-        assertThat(names(new PersonFilter(null, null, "blackbeard"))).containsExactly("Edward Teach");
-        assertThat(repository.findAll(PersonSpecifications.matching(new PersonFilter(null, null, "edward")),
+        assertThat(names(new PersonFilter(null, null, "blackbeard", null))).containsExactly("Edward Teach");
+        assertThat(repository.findAll(PersonSpecifications.matching(new PersonFilter(null, null, "edward", null)),
                 PageRequest.of(0, 10)).getTotalElements()).as("Edward Teach and Edward Thatch").isEqualTo(1);
     }
 
     /** Takes wildcard characters in the search literally. */
     @Test
     void takesWildcardsLiterally() {
-        assertThat(names(new PersonFilter(null, null, "100%"))).containsExactly("Agent 100%");
-        assertThat(names(new PersonFilter(null, null, "%"))).containsExactly("Agent 100%");
-        assertThat(names(new PersonFilter(null, null, "_"))).isEmpty();
+        assertThat(names(new PersonFilter(null, null, "100%", null))).containsExactly("Agent 100%");
+        assertThat(names(new PersonFilter(null, null, "%", null))).containsExactly("Agent 100%");
+        assertThat(names(new PersonFilter(null, null, "_", null))).isEmpty();
     }
 
     /** Returns the names of the persons the filter lets through, ordered by name. */

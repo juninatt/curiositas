@@ -206,17 +206,17 @@ class PersonControllerTest {
     /** Passes every filter in the query on to the service. */
     @Test
     void passesFiltersToService() {
-        given(service.list(new PersonFilter(Gender.FEMALE, "IT", "livia"), 0, 20))
+        given(service.list(new PersonFilter(Gender.FEMALE, "IT", "livia", -20), 0, 20))
                 .willReturn(new PageImpl<>(List.of(), PageRequest.of(0, 20), 0));
 
-        assertThat(mvc.get().uri("/api/v1/persons?gender=FEMALE&birthCountry=IT&name=livia")).hasStatusOk();
-        then(service).should().list(new PersonFilter(Gender.FEMALE, "IT", "livia"), 0, 20);
+        assertThat(mvc.get().uri("/api/v1/persons?gender=FEMALE&birthCountry=IT&name=livia&aliveIn=-20")).hasStatusOk();
+        then(service).should().list(new PersonFilter(Gender.FEMALE, "IT", "livia", -20), 0, 20);
     }
 
     /** Answers 400 for filters the contract does not allow, naming the parameter. */
     @Test
     void answersBadRequestForInvalidFilters() {
-        for (String query : List.of("gender=WOMAN", "birthCountry=it", "birthCountry=ITA", "name=")) {
+        for (String query : List.of("gender=WOMAN", "birthCountry=it", "birthCountry=ITA", "name=", "aliveIn=1.5")) {
             assertThat(mvc.get().uri("/api/v1/persons?" + query))
                     .as(query)
                     .hasStatus(HttpStatus.BAD_REQUEST)

@@ -3,16 +3,23 @@ package se.pbt.curiositas.person;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.Expression;
 import jakarta.persistence.criteria.Join;
+import jakarta.persistence.criteria.Path;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import jakarta.persistence.criteria.Subquery;
 import org.springframework.data.jpa.domain.Specification;
+import se.pbt.curiositas.date.HistoricalDate;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /**
  * Turns a {@link PersonFilter} into a database query.
+ *
+ * <p>A person may have been alive in a year when the year lies between the earliest possible
+ * birth and the latest possible death, so 1697 ± 5 counts from 1692. A person whose birth or death
+ * is unknown counts only for the years of their floruit, with its uncertainty; a lifespan is never
+ * guessed.
  */
 final class PersonSpecifications {
 
@@ -50,6 +57,15 @@ final class PersonSpecifications {
                         builder.like(folded(builder, person.get("name")), pattern, ESCAPE),
                         builder.exists(otherName)));
             }
+            if (filter.aliveIn() != null) {
+                conditions.add(builder.or(
+                        builder.and(
+                                builder.le(earliest(builder, person.get("birth")), filter.aliveIn()),
+                                builder.ge(latest(builder, person.get("death")), filter.aliveIn())),
+                        builder.and(
+                                builder.le(earliest(builder, person.get("floruit")), filter.aliveIn()),
+                                builder.ge(latest(builder, person.get("floruit")), filter.aliveIn()))));
+            }
             return builder.and(conditions.toArray(Predicate[]::new));
         };
     }
@@ -60,6 +76,16 @@ final class PersonSpecifications {
      */
     private static Expression<String> folded(CriteriaBuilder builder, Expression<String> name) {
         return builder.function("unaccent", String.class, builder.lower(name));
+    }
+
+    /** Returns the earliest year a date may be, given its uncertainty; null when the date is unknown. */
+    private static Expression<Integer> earliest(CriteriaBuilder builder, Path<HistoricalDate> date) {
+        return builder.diff(date.<Integer>get("year"), date.<Integer>get("uncertaintyYears"));
+    }
+
+    /** Returns the latest year a date may be, given its uncertainty; null when the date is unknown. */
+    private static Expression<Integer> latest(CriteriaBuilder builder, Path<HistoricalDate> date) {
+        return builder.sum(date.<Integer>get("year"), date.<Integer>get("uncertaintyYears"));
     }
 
     /** Escapes the characters LIKE treats as wildcards, so a search for "100%" finds only that. */

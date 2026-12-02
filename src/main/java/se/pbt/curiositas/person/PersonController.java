@@ -57,9 +57,11 @@ public class PersonController implements PersonsApi {
      */
     @Override
     public ResponseEntity<PersonPageDto> listPersons(Integer page, Integer size, GenderDto gender,
-                                                     String birthCountry, String name, String ifNoneMatch) {
+                                                     String birthCountry, String name, Integer aliveIn,
+                                                     String ifNoneMatch) {
         String eTag = datasetETag.of(service.version());
-        PersonFilter filter = new PersonFilter(gender == null ? null : Gender.valueOf(gender.name()), birthCountry, name);
+        PersonFilter filter = new PersonFilter(gender == null ? null : Gender.valueOf(gender.name()),
+                birthCountry, name, aliveIn);
         return ResponseEntity.ok()
                 .eTag(eTag)
                 .contentType(MediaType.APPLICATION_JSON)
