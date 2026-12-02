@@ -66,7 +66,7 @@ class WriteSecurityTest {
         assertThat(mvc.method(write.method).uri(write.uri).contentType(MediaType.APPLICATION_JSON).content(BODY))
                 .hasStatus(HttpStatus.UNAUTHORIZED)
                 .hasContentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON)
-                .hasHeader(HttpHeaders.WWW_AUTHENTICATE, "Basic realm=\"Curiositas\"");
+                .hasHeader(HttpHeaders.WWW_AUTHENTICATE, "Basic realm=\"History Refinery\"");
     }
 
     /** Answers 401 when the password is wrong, without revealing whether the username exists. */

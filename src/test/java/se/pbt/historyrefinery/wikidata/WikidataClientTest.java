@@ -38,7 +38,7 @@ import static org.springframework.test.web.client.response.MockRestResponseCreat
  */
 class WikidataClientTest {
 
-    private static final String USER_AGENT = "Curiositas/test (https://example.test)";
+    private static final String USER_AGENT = "HistoryRefinery/test (https://example.test)";
 
     private MockRestServiceServer wikidata;
     private WikidataClient client;
@@ -101,7 +101,7 @@ class WikidataClientTest {
                 .containsExactly("Anne Bonny", "Julius Caesar");
     }
 
-    /** Names Curiositas in every request, as Wikidata's rules require. */
+    /** Names History Refinery in every request, as Wikidata's rules require. */
     @Test
     void sendsUserAgent() {
         wikidata.expect(header("User-Agent", USER_AGENT)).andRespond(WikidataFixtures.answer("Q1048"));

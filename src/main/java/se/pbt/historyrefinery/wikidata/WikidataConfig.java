@@ -21,8 +21,8 @@ import java.time.Duration;
 @EnableConfigurationProperties(WikidataConfig.WikidataProperties.class)
 public class WikidataConfig {
 
-    /** Where Curiositas can be found, so Wikidata's operators can see who is asking. */
-    private static final String PROJECT_URL = "https://github.com/juninatt/curiositas";
+    /** Where History Refinery can be found, so Wikidata's operators can see who is asking. */
+    private static final String PROJECT_URL = "https://github.com/juninatt/history-refinery";
 
     /**
      * Creates the client, with timeouts so a fetch fails instead of hanging when Wikidata is slow.
@@ -40,7 +40,7 @@ public class WikidataConfig {
         JdkClientHttpRequestFactory requests = new JdkClientHttpRequestFactory(http);
         requests.setReadTimeout(properties.timeout());
         return new WikidataClient(RestClient.builder().requestFactory(requests), properties.apiUrl(),
-                "Curiositas/" + release + " (" + PROJECT_URL + ")");
+                "HistoryRefinery/" + release + " (" + PROJECT_URL + ")");
     }
 
     /**

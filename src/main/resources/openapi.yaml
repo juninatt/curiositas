@@ -1,7 +1,7 @@
 openapi: 3.0.3
 
 info:
-  title: Curiositas API
+  title: History Refinery API
   version: '1'
   description: |
     A curated, versioned dataset of history, from antiquity to modern times, with honest

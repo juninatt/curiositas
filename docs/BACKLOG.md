@@ -1,8 +1,8 @@
 # Backlog
 
-Curiositas curates historical facts, models them with honest uncertainty and publishes them as a
-versioned dataset through a REST API (see [README](../README.md)). The roadmap follows those three
-steps. Tests are written alongside every step, never afterwards.
+History Refinery curates historical facts, models them with honest uncertainty and publishes them
+as a versioned dataset through a REST API (see [README](../README.md)). The roadmap follows those
+three steps. Tests are written alongside every step, never afterwards.
 
 ## Done
 

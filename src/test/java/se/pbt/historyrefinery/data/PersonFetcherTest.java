@@ -79,7 +79,8 @@ class PersonFetcherTest {
         wikidata = MockRestServiceServer.bindTo(builder).build();
         validation = Validation.buildDefaultValidatorFactory();
         fetcher = new PersonFetcher(new WikidataPersons(new WikidataClient(builder,
-                URI.create("https://wikidata.test/w/api.php"), "Curiositas/test")), validation.getValidator());
+                URI.create("https://wikidata.test/w/api.php"), "HistoryRefinery/test")),
+                validation.getValidator());
     }
 
     /** Closes the validation. */

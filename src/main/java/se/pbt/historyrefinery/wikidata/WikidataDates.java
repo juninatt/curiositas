@@ -17,7 +17,7 @@ import java.util.regex.Pattern;
  * before Christ, which Wikidata numbers without a year 0, become astronomical years, so 100 BC is
  * year -99. A date marked "circa" gives up its finest known part, so circa 8 August becomes August
  * and circa 1697 becomes 1697 ± 5. Dates are kept in the calendar the source gives, as everywhere
- * in Curiositas.
+ * in History Refinery.
  *
  * <p>When a property has several statements, the preferred ones are used if there are any, and
  * otherwise the normal ones; deprecated statements are known to be wrong and are ignored. When the

@@ -47,7 +47,7 @@ public class WikidataPersons {
     static final String ISO_COUNTRY_CODE = "P297";
     static final String END_TIME = "P582";
 
-    /** The names Wikidata types, with the type Curiositas gives them, in the order they are written. */
+    /** The names Wikidata types, with the type they get here, in the order they are written. */
     private static final List<Map.Entry<String, NameTypeDto>> NAME_TYPES = List.of(
             Map.entry(BIRTH_NAME, NameTypeDto.BIRTH_NAME),
             Map.entry(NICKNAME, NameTypeDto.NICKNAME),

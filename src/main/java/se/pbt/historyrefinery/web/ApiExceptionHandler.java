@@ -152,7 +152,7 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler
     ResponseEntity<ProblemDetail> handleAuthentication(AuthenticationException exception) {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                .header(HttpHeaders.WWW_AUTHENTICATE, "Basic realm=\"Curiositas\"")
+                .header(HttpHeaders.WWW_AUTHENTICATE, "Basic realm=\"History Refinery\"")
                 .body(ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED,
                         "Valid credentials are required to change data"));
     }

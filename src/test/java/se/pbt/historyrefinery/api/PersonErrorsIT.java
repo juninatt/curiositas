@@ -64,7 +64,7 @@ class PersonErrorsIT extends ApiTestBase {
         send(clientBreakingContract().header("If-Match", "\"0\""), method, id)
                 .then().statusCode(401)
                 .contentType(PROBLEM_JSON)
-                .header("WWW-Authenticate", "Basic realm=\"Curiositas\"");
+                .header("WWW-Authenticate", "Basic realm=\"History Refinery\"");
 
         assertUnchanged(id);
     }

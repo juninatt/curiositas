@@ -15,7 +15,7 @@
     <version>1.0.0</version>
     <name>history-refinery</name>
     <description>A curated, versioned dataset of history with honest uncertainty, published through a REST API</description>
-    <url>https://github.com/juninatt/Curiositas</url>
+    <url>https://github.com/juninatt/history-refinery</url>
 
     <properties>
         <java.version>21</java.version>

@@ -4,9 +4,9 @@ services:
   postgres:
     image: 'postgres:18-alpine'
     environment:
-      POSTGRES_DB: curiositas
-      POSTGRES_USER: curiositas
-      POSTGRES_PASSWORD: curiositas
+      POSTGRES_DB: history_refinery
+      POSTGRES_USER: history_refinery
+      POSTGRES_PASSWORD: history_refinery
     ports:
       # Fixed host port so tools like Metabase or a database client can connect.
       - '5432:5432'

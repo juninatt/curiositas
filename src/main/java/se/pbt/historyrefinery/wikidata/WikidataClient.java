@@ -18,7 +18,7 @@ import java.util.regex.Pattern;
  * Reads items from Wikidata through its public API, with their English labels and statements.
  *
  * <p>Wikidata answers at most 50 items per request for clients like this one, so longer lists are
- * read in several requests. Every request names Curiositas in its {@code User-Agent}, as
+ * read in several requests. Every request names History Refinery in its {@code User-Agent}, as
  * Wikidata's rules require, so its operators can tell who is asking.
  */
 public class WikidataClient {
@@ -39,7 +39,7 @@ public class WikidataClient {
      *
      * @param builder   the HTTP client to build on, with its timeouts already set
      * @param apiUrl    the address of Wikidata's API
-     * @param userAgent the name Curiositas gives itself in every request
+     * @param userAgent the name History Refinery gives itself in every request
      */
     public WikidataClient(RestClient.Builder builder, URI apiUrl, String userAgent) {
         this.rest = builder

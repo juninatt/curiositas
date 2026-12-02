@@ -8,7 +8,7 @@ November 2026 with:
 https://www.wikidata.org/w/api.php?action=wbgetentities&props=labels|claims&languages=en&format=json&ids=Q1048
 ```
 
-To keep the files small and readable, only the properties Curiositas reads are kept, and the
+To keep the files small and readable, only the properties History Refinery reads are kept, and the
 references of each statement are left out:
 
 | Property | Meaning |

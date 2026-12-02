@@ -1,9 +1,9 @@
 package se.pbt.historyrefinery.wikidata;
 
 /**
- * A value in a Wikidata statement, of the kinds Curiositas reads: another item, a point in time
- * or a text. Values of other kinds are kept as {@link Unsupported}, so reading never fails on data
- * Curiositas does not use.
+ * A value in a Wikidata statement, of the kinds History Refinery reads: another item, a point in
+ * time or a text. Values of other kinds are kept as {@link Unsupported}, so reading never fails on
+ * data History Refinery does not use.
  */
 public sealed interface WikidataValue {
 
@@ -39,7 +39,7 @@ public sealed interface WikidataValue {
     }
 
     /**
-     * A value of a kind Curiositas does not read, such as a quantity or coordinates.
+     * A value of a kind History Refinery does not read, such as a quantity or coordinates.
      *
      * @param type Wikidata's name for the kind of value
      */

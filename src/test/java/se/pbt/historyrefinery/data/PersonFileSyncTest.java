@@ -136,7 +136,7 @@ class PersonFileSyncTest {
     /** Creates the temporary data folder shared by the tests in this class. */
     private static Path createTempDirectory() {
         try {
-            return Files.createTempDirectory("curiositas-data");
+            return Files.createTempDirectory("history-refinery-data");
         } catch (IOException exception) {
             throw new UncheckedIOException(exception);
         }

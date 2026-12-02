@@ -37,8 +37,8 @@ public final class WikidataFixtures {
         RestClient.Builder builder = RestClient.builder();
         MockRestServiceServer wikidata = MockRestServiceServer.bindTo(builder).build();
         wikidata.expect(anything()).andRespond(answer(id));
-        return new WikidataClient(builder, URI.create("https://wikidata.test/w/api.php"), "Curiositas/test")
-                .fetch(List.of(id)).getFirst();
+        return new WikidataClient(builder, URI.create("https://wikidata.test/w/api.php"),
+                "HistoryRefinery/test").fetch(List.of(id)).getFirst();
     }
 
     /**

@@ -1,12 +1,14 @@
-# Curiositas
+# History Refinery
 
-Curiositas turns scattered and contradictory historical facts into a curated, versioned dataset
-with honest uncertainty, and publishes it through a standard API that any client can read once or
-keep in sync with. It starts with historical people, from antiquity to modern times.
+*Wikidata in, honest history out.*
+
+History Refinery turns scattered and contradictory historical facts into a curated, versioned
+dataset with honest uncertainty, and publishes it through a standard API that any client can read
+once or keep in sync with. It starts with historical people, from antiquity to modern times.
 
 Raw facts are easy to find but hard to use. Sources disagree (Julius Caesar was born on 12 or
-13 July 100 BC), give only approximate years, or mark a birthplace as merely probable. Curiositas
-adds value in three steps:
+13 July 100 BC), give only approximate years, or mark a birthplace as merely probable. History
+Refinery adds value in three steps:
 
 | Step | What it means |
 |---|---|
@@ -23,9 +25,9 @@ User interfaces are separate projects that only use the API, such as
 [Conspectus](https://github.com/juninatt/Conspectus). The project also serves as a showcase of
 API design and API testing.
 
-**Status:** modelling, the read and write API, the revision history, synchronisation and fetching
-persons from Wikidata are in place. The first theme, the Roman Empire, is next; see the
-[backlog](docs/BACKLOG.md).
+**Status:** modelling, the read and write API, the revision history, synchronisation, fetching
+from Wikidata with the first theme (the Roman Empire), and filters, sorting and statistics for
+clients are in place; see the [backlog](docs/BACKLOG.md).
 
 ## Tech stack
 

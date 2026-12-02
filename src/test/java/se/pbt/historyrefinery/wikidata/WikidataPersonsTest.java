@@ -178,7 +178,7 @@ class WikidataPersonsTest {
             wikidata.expect(anything()).andRespond(WikidataFixtures.answer(round.toArray(String[]::new)));
         }
         List<FetchedPerson> fetched = new WikidataPersons(new WikidataClient(builder,
-                URI.create("https://wikidata.test/w/api.php"), "Curiositas/test")).fetch(persons);
+                URI.create("https://wikidata.test/w/api.php"), "HistoryRefinery/test")).fetch(persons);
         wikidata.verify();
         return fetched;
     }

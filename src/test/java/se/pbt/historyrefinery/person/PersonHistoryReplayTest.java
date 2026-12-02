@@ -107,7 +107,7 @@ class PersonHistoryReplayTest {
     @ValueSource(longs = {1, 2, 3})
     void replayingTheHistoryAlwaysGivesTheCurrentData(long seed) throws IOException {
         random = new Random(seed);
-        Path files = Files.createTempDirectory("curiositas-replay");
+        Path files = Files.createTempDirectory("history-refinery-replay");
 
         for (step = 1; step <= STEPS; step++) {
             String change = makeRandomChange(files);

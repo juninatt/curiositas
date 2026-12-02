@@ -25,7 +25,7 @@ class WikidataDatesTest {
 
     /**
      * Keeps only what the precision covers, and turns years before Christ, which Wikidata numbers
-     * without a year 0, into the astronomical years Curiositas stores.
+     * without a year 0, into the astronomical years History Refinery stores.
      */
     @ParameterizedTest(name = "{0} at precision {1} is {2}")
     @CsvSource(delimiter = '|', textBlock = """
