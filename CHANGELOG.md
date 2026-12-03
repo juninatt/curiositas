@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.1.0](https://github.com/juninatt/history-refinery/compare/v1.0.0...v1.1.0) (2026-12-03)
+
+
+### Features
+
+* **api:** add statistics of the dataset ([cbf81c3](https://github.com/juninatt/history-refinery/commit/cbf81c3985264049aee9b3995a9324aeae34a6d9))
+* **api:** filter the list of persons by gender, birth country and name ([1f25b56](https://github.com/juninatt/history-refinery/commit/1f25b569ed0f060f3afdf3aa9f9d08790c8d34b9))
+* **api:** find the persons who may have been alive in a year ([1e763bb](https://github.com/juninatt/history-refinery/commit/1e763bbaf212071c6a4efe3a4a6aa10cad90cebb))
+* **api:** let browser clients read the API ([15a1930](https://github.com/juninatt/history-refinery/commit/15a193044faf4b20af6989e0035411b2805e68d2))
+* **api:** sort the list of persons by name, birth or death ([be9e40e](https://github.com/juninatt/history-refinery/commit/be9e40e8faf0a786660dea1376cdf37ddf03dcc2))
+
 ## [1.0.0](https://github.com/juninatt/curiositas/compare/v0.7.0...v1.0.0) (2026-11-06)
 
 
